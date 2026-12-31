@@ -6,9 +6,11 @@
   var count = document.getElementById('count');
   var buttons = Array.prototype.slice.call(box.querySelectorAll('button'));
   var years = Array.prototype.map.call(document.querySelectorAll('.year'), function (section) {
-    var year = section.querySelector('h2').textContent;
+    var year = section.querySelector('h2').firstChild.textContent.trim();
     return {
       section: section,
+      n: section.querySelector('.n'),
+      bar: document.querySelector('.by-year a[data-year="' + year + '"]'),
       items: Array.prototype.map.call(section.querySelectorAll('li'), function (li) {
         return { li: li, type: li.dataset.type, text: (li.textContent + ' ' + year).toLowerCase() };
       })
@@ -20,13 +22,19 @@
     var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     years.forEach(function (y) {
-      var any = false;
+      var n = 0;
       y.items.forEach(function (it) {
         var ok = (!type || it.type === type) && words.every(function (w) { return it.text.indexOf(w) > -1; });
         it.li.hidden = !ok;
-        if (ok) { any = true; shown++; }
+        if (ok) { n++; shown++; }
       });
-      y.section.hidden = !any;
+      y.section.hidden = !n;
+      y.n.textContent = n;
+      if (y.bar) {
+        y.bar.style.setProperty('--n', n);
+        y.bar.querySelector('b').textContent = n;
+        y.bar.classList.toggle('empty', !n);
+      }
     });
     count.textContent = shown === 0 ? 'No publications match. Try fewer words or another type.'
       : (words.length ? shown + (shown === 1 ? ' match' : ' matches') : '');

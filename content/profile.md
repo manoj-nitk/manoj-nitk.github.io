@@ -7,8 +7,10 @@ email: manoj@nitk.edu.in
 phone: 0824 2473424
 address: Department of Computer Science and Engineering, NITK Surathkal, Mangaluru 575025, Karnataka, India
 description: Dr. Manoj Kumar M. V. is an Assistant Professor of Computer Science and Engineering at NITK Surathkal, working on concept drift, process mining, and AI for healthcare and finance.
-metrics: 644 citations, h-index 13, i10-index 21
-metrics_note: Google Scholar, December 2026
+metric: 644 | citations
+metric: 13 | h-index
+metric: 21 | i10-index
+metric_note: Google Scholar, December 2026
 link: Google Scholar | https://scholar.google.com/citations?user=Eg4-iHAAAAAJ&hl=en
 link: ORCID | https://orcid.org/0000-0002-9848-6234
 link: Scopus | https://www.scopus.com/authid/detail.uri?authorId=57218772075

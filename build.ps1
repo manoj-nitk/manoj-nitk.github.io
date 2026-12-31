@@ -34,11 +34,11 @@ function Format-Inline([string]$s) {
 
 # Splits a file into its "key: value" header and the text below it.
 function Read-Page($path) {
-  $lines = Read-Lines $path; $meta = @{ link = @() }; $start = 0
+  $lines = Read-Lines $path; $meta = @{ link = @(); metric = @() }; $start = 0
   if ($lines.Count -and $lines[0].Trim() -eq '---') {
     for ($i = 1; $i -lt $lines.Count -and $lines[$i].Trim() -ne '---'; $i++) {
       if ($lines[$i] -match '^\s*([A-Za-z_]+)\s*:\s*(.+?)\s*$') {
-        if ($Matches[1] -eq 'link') { $meta.link += $Matches[2] } else { $meta[$Matches[1]] = $Matches[2] }
+        if ('link','metric' -contains $Matches[1]) { $meta[$Matches[1]] += $Matches[2] } else { $meta[$Matches[1]] = $Matches[2] }
       } elseif ($lines[$i].Trim()) { $errors.Add("$(Split-Path $path -Leaf) line $($i+1): expected 'name: value'") }
     }
     if ($i -ge $lines.Count) { $errors.Add("$(Split-Path $path -Leaf): the header has no closing ---") }
@@ -75,7 +75,9 @@ function Format-Publication($p) {
   $title = Protect-Html $p.Title
   if ($p.Url) { $title = '<a href="' + (Protect-Html $p.Url) + '">' + $title + '</a>' }
   $authors = (Protect-Html $p.Authors) -replace 'M\. V\. Manoj Kumar', '<strong>M. V. Manoj Kumar</strong>'
-  $tag = $p.Label; if ($p.Index) { $tag += " $dot " + (Protect-Html $p.Index) }
+  $notes = @($p.Index -split '\s*;\s*' | Where-Object { $_ })
+  $award = ''; if ($notes -contains 'Best paper award') { $award = '<span class="award">Best paper award</span>'; $notes = @($notes | Where-Object { $_ -ne 'Best paper award' }) }
+  $tag = $award + $p.Label; if ($notes.Count) { $tag += " $dot " + (Protect-Html ($notes -join '; ')) }
   "<li data-type=""$($p.Type)""><p class=""pub-title"">$title</p><p>$authors</p><p>$(Protect-Html $p.Venue)</p><p class=""tag"">$tag</p></li>"
 }
 
@@ -88,31 +90,48 @@ function Format-AllPublications {
     [void]$h.Append("<button type=""button"" data-type=""$($g[0])"" aria-pressed=""false"">$($g[1]) $c</button>")
   }
   [void]$h.Append('</div><p id="count" role="status"></p></div>')
-  $years = @($pubs | ForEach-Object { $_.Year } | Select-Object -Unique | Sort-Object { if ($_ -match '^\d{4}$') { -[int]$_ } else { 0 } })
+  $groups = @($pubs | Group-Object Year)
+  $dated  = @($groups | Where-Object { $_.Name -match '^\d{4}$' } | Sort-Object { [int]$_.Name })
+  $counts = @{}; foreach ($g in $groups) { $counts[$g.Name] = $g.Count }
+  $max = ($dated | Measure-Object Count -Maximum).Maximum
+  [void]$h.Append("<figure class=""by-year"" style=""--max:$max""><figcaption>Publications per year</figcaption><ol>")
+  foreach ($y in ([int]$dated[0].Name)..([int]$dated[-1].Name)) {
+    $n = 0; if ($counts.ContainsKey("$y")) { $n = $counts["$y"] }
+    $peak = ''; if ($n -eq $max) { $peak = ' class="peak"' }
+    if ($n) { [void]$h.Append("<li$peak><a href=""#y-$y"" data-year=""$y"" style=""--n:$n""><span class=""tip""><b>$n</b> in $y</span><span class=""bar""></span><span class=""yr"">$y</span></a></li>") }
+    else    { [void]$h.Append("<li><span class=""none""><span class=""yr"">$y</span></span></li>") }
+  }
+  [void]$h.Append('</ol></figure>')
+  $years = @($dated | ForEach-Object { $_.Name }); [array]::Reverse($years)
+  $years += @($groups | Where-Object { $_.Name -notmatch '^\d{4}$' } | ForEach-Object { $_.Name })
   foreach ($y in $years) {
-    [void]$h.Append("`n<section class=""row year"" id=""y-$(Get-Slug $y)""><h2>$(Protect-Html $y)</h2><ul class=""pubs"">")
+    [void]$h.Append("`n<section class=""row year"" id=""y-$(Get-Slug $y)""><h2>$(Protect-Html $y) <span class=""n"">$($counts[$y])</span></h2><ul class=""pubs"">")
     foreach ($p in $pubs) { if ($p.Year -eq $y) { [void]$h.Append("`n" + (Format-Publication $p)) } }
     [void]$h.Append('</ul></section>')
   }
   $h.ToString()
 }
-
 # --- Page text --------------------------------------------------------------
 #   ## Section        ## Section {closed}  (folded until clicked)
+#   ## Section {demo}  (dark band with the live concept drift figure)
 #   ### Entry title | date or note
 #   - bullet          every other line is its own paragraph
 function Format-Body($lines) {
   $h = New-Object Text.StringBuilder
-  $st = @{ section = $false; entry = $false; filled = $false; list = $false; closed = $false }
+  $st = @{ section = $false; entry = $false; filled = $false; list = $false; closed = $false; demo = $false }
   $closeList    = { if ($st.list)  { [void]$h.Append('</ul>');  $st.list  = $false } }
   $closeEntry   = { . $closeList; if ($st.entry) { [void]$h.Append('</div>'); $st.entry = $false }; $st.filled = $false }
   $closeSection = { . $closeEntry; if ($st.closed) { [void]$h.Append('</details>'); $st.closed = $false }
+                    if ($st.demo) { [void]$h.Append("</div>$(Get-DriftFigure)</div></section>"); $st.demo = $false; $st.section = $false }
                     if ($st.section) { [void]$h.Append("</div></section>"); $st.section = $false } }
   foreach ($raw in $lines) {
     $line = $raw.Trim()
     if (-not $line) { . $closeList; if ($st.filled) { . $closeEntry }; continue }   # a blank line ends an entry
     if ($line -match '^##\s+(.+)$') {
       $t = $Matches[1]; . $closeSection
+      if ($t -match '^(.+?)\s*\{demo\}$') {
+        [void]$h.Append("`n<section class=""band demo"" id=""$(Get-Slug $Matches[1])""><div class=""demo-grid""><div><h2>$(Format-Inline $Matches[1])</h2>"); $st.section = $true; $st.demo = $true; continue
+      }
       $fold = $t -match '\s*\{closed\}$'; $t = $t -replace '\s*\{closed\}$', ''
       [void]$h.Append("`n<section class=""row"" id=""$(Get-Slug $t)""><h2>$(Format-Inline $t)</h2><div>"); $st.section = $true
       if ($fold) { [void]$h.Append('<details><summary>Show the list</summary>'); $st.closed = $true }
@@ -121,7 +140,10 @@ function Format-Body($lines) {
       $t = $Matches[1]; $when = ''; if ($Matches.ContainsKey(2)) { $when = $Matches[2] }
       . $closeEntry
       [void]$h.Append("`n<div class=""entry""><h3>$(Format-Inline $t)</h3>"); $st.entry = $true
-      if ($when) { [void]$h.Append("<p class=""when"">$(Format-Inline $when)</p>") }
+      if ($when) {
+        $now = ''; if ($when -match '^Since |present$|ongoing$') { $now = ' now' }
+        [void]$h.Append("<p class=""when$now"">$(Format-Inline $when)</p>")
+      }
     }
     elseif ($line -match '^-\s+(.+)$') {
       $t = $Matches[1]
@@ -129,7 +151,6 @@ function Format-Body($lines) {
       [void]$h.Append("<li>$(Format-Inline $t)</li>")
     }
     elseif ($line -eq '{{publications}}')  { . $closeSection; [void]$h.Append((Format-AllPublications)) }
-    elseif ($line -eq '{{drift-figure}}')  { . $closeList; [void]$h.Append([IO.File]::ReadAllText((Join-Path $root 'assets/drift.svg'))) }
     elseif ($line -match '^\{\{recent-journals\s+(\d+)\}\}$') {
       $k = [int]$Matches[1]; . $closeList; [void]$h.Append('<ul class="pubs">')
       foreach ($p in @($pubs | Where-Object { $_.Type -eq 'journal' } | Select-Object -First $k)) { [void]$h.Append((Format-Publication $p)) }
@@ -144,6 +165,27 @@ function Format-Body($lines) {
   }
   . $closeSection
   $h.ToString()
+}
+
+# Shown as a still picture without JavaScript; assets/drift.js turns it into the live demo.
+function Get-DriftFigure {
+  '<figure class="drift" id="drift"><div class="plot">' + [IO.File]::ReadAllText((Join-Path $root 'assets/drift.svg')) + '</div>' +
+  '<div class="controls" hidden><button type="button" id="drift-change">Change the data</button><button type="button" id="drift-pause">Pause</button><p id="drift-status" role="status"></p></div>' +
+  '<ul class="key"><li class="k-fit">Data that fits the model</li><li class="k-off">Data that has drifted</li><li class="k-model">What the model has learned</li></ul>' +
+  '<figcaption>Simulated data. Changes are caught with a Page-Hinkley test.</figcaption></figure>'
+}
+
+# Tinted header of an inner page: title, one line of introduction, links to its sections.
+function Format-Head([string]$title, [string]$intro, $body) {
+  $h = "<div class=""band head""><div><h1>$(Protect-Html $title)</h1>"
+  if ($intro) { $h += "<p class=""intro"">$(Format-Inline $intro)</p>" }
+  $names = @($body | Where-Object { $_ -match '^##\s+' } | ForEach-Object { ($_ -replace '^##\s+', '') -replace '\s*\{\w+\}\s*$', '' })
+  if ($names.Count -ge 4) {
+    $h += '<nav class="toc" aria-label="On this page">'
+    foreach ($n in $names) { $h += "<a href=""#$(Get-Slug $n)"">$(Protect-Html $n)</a>" }
+    $h += '</nav>'
+  }
+  $h + '</div></div>'
 }
 
 function Format-Page([string]$file, [string]$title, [string]$desc, [string]$main) {
@@ -164,6 +206,7 @@ function Format-Page([string]$file, [string]$title, [string]$desc, [string]$main
     if ($SiteUrl) { $ld.url = "$SiteUrl/" }
     $head += '<script type="application/ld+json">' + ($ld | ConvertTo-Json -Compress -Depth 5).Replace('</', '<\/') + '</script>'
   }
+  $js = 'site.js'; if ($file -eq 'index.html') { $js = 'drift.js' }
   $base = ''; if ($file -eq '404.html') { $base = '<base href="/">' }
 @"
 <!DOCTYPE html>
@@ -177,16 +220,18 @@ function Format-Page([string]$file, [string]$title, [string]$desc, [string]$main
 <meta name="color-scheme" content="light dark">
 $head
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a class="home" href="index.html">$(Protect-Html $me.short_name)</a><nav aria-label="Main">$nav</nav></header>
-<main class="wrap" id="main">
+<header class="top"><div class="wrap"><a class="home" href="index.html">$(Protect-Html $me.short_name)</a><nav aria-label="Main">$nav</nav></div></header>
+<main id="main">
 $main
 </main>
-<footer class="wrap"><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p><p>$(Protect-Html $me.address)</p><p>Updated $updated</p></footer>
-<script src="assets/site.js" defer></script>
+<footer><div class="wrap"><div><p class="f-name">$(Protect-Html $me.name)</p><p>$(Protect-Html $me.address)</p></div><div><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p></div><p class="updated">Updated $updated</p></div></footer>
+<script src="assets/$js" defer></script>
 </body>
 </html>
 "@
@@ -195,7 +240,7 @@ $main
 # --- Build ------------------------------------------------------------------
 $profileFile = Read-Page (Join-Path $content 'profile.md')
 $me = $profileFile.meta
-foreach ($k in 'name','short_name','role','institution','email','phone','address','description','metrics','metrics_note') {
+foreach ($k in 'name','short_name','role','institution','email','phone','address','description','metric_note') {
   if (-not $me.ContainsKey($k)) { throw "content/profile.md is missing '${k}:'" }
 }
 $pubs  = @(Read-Publications 'journals.md' 'journal' 'Journal') + @(Read-Publications 'conferences.md' 'conference' 'Conference') + @(Read-Publications 'chapters.md' 'chapter' 'Chapter')
@@ -203,7 +248,9 @@ $pages = @(Get-ChildItem $content -Filter *.md | Where-Object { 'profile.md','ho
   $p = Read-Page $_.FullName; $o = 99; if ($p.meta.ContainsKey('order')) { $o = [int]$p.meta.order }
   $t = $_.BaseName; if ($p.meta.ContainsKey('title')) { $t = $p.meta.title } else { $errors.Add("$($_.Name) needs a 'title:' in its header") }
   $d = $me.description; if ($p.meta.ContainsKey('description')) { $d = $p.meta.description }
-  [pscustomobject]@{ File = "$($_.BaseName).html"; Title = $t; Order = $o; Description = $d; Body = $p.body }
+  $i = ''; if ($p.meta.ContainsKey('intro')) { $i = $p.meta.intro }
+  foreach ($k in 'journal','conference','chapter') { $i = $i.Replace("{$k}", "$(@($pubs | Where-Object { $_.Type -eq $k }).Count)") }
+  [pscustomobject]@{ File = "$($_.BaseName).html"; Title = $t; Order = $o; Description = $d; Intro = $i; Body = $p.body }
 } | Sort-Object Order, Title)
 
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
@@ -213,17 +260,19 @@ Copy-Item (Join-Path $root 'assets') $out -Recurse
 $links = ''
 foreach ($l in $me.link) { $a = $l -split '\s+\|\s+', 2; $links += "<li><a href=""$(Protect-Html $a[1])"">$(Protect-Html $a[0])</a></li>" }
 $intro = ''; foreach ($l in $profileFile.body) { if ($l.Trim()) { $intro += "<p>$(Format-Inline $l.Trim())</p>" } }
+$facts = ''; foreach ($l in $me.metric) { $a = $l -split '\s+\|\s+', 2; $facts += "<div><dt>$(Protect-Html $a[1])</dt><dd>$(Protect-Html $a[0])</dd></div>" }
+$facts += "<div><dt>publications</dt><dd>$($pubs.Count)</dd></div>"
 $hero = @"
-<section class="hero"><div><h1>$(Protect-Html $me.name)</h1>
+<section class="band hero"><div class="hero-grid"><div class="hero-text"><h1>$((Protect-Html $me.name) -replace ' (?=Kumar|M\.|V\.)', '&nbsp;' -replace 'Manoj&nbsp;', 'Manoj ')</h1>
 <p class="role">$(Protect-Html $me.role)<br>$(Protect-Html $me.institution)</p>
 <div class="intro">$intro</div>
-<p class="metrics">$(Protect-Html $me.metrics) <span>($(Protect-Html $me.metrics_note))</span></p>
-<ul class="links"><li><a href="mailto:$($me.email)">Email</a></li>$links</ul></div>
-<img src="assets/photo.png" width="275" height="283" alt="Portrait of $(Protect-Html $me.name)"></section>
+<p class="actions"><a class="button" href="publications.html">See publications</a><a href="mailto:$($me.email)">$($me.email)</a></p></div>
+<div class="photo"><img src="assets/photo.png" width="275" height="283" alt="Portrait of $(Protect-Html $me.name)"></div></div></section>
+<section class="facts"><dl>$facts</dl><p>Citation figures from $(Protect-Html $me.metric_note)</p><ul class="links">$links</ul></section>
 "@
 $html = [ordered]@{ 'index.html' = Format-Page 'index.html' $me.name $me.description ($hero + (Format-Body (Read-Page (Join-Path $content 'home.md')).body)) }
-foreach ($p in $pages) { $html[$p.File] = Format-Page $p.File "$($p.Title) | $($me.name)" $p.Description ("<h1>$(Protect-Html $p.Title)</h1>" + (Format-Body $p.Body)) }
-$html['404.html'] = Format-Page '404.html' "Page not found | $($me.name)" $me.description '<h1>Page not found</h1><p>This address does not match any page here. <a href="index.html">Go to the home page</a>.</p>'
+foreach ($p in $pages) { $html[$p.File] = Format-Page $p.File "$($p.Title) | $($me.name)" $p.Description ((Format-Head $p.Title $p.Intro $p.Body) + (Format-Body $p.Body)) }
+$html['404.html'] = Format-Page '404.html' "Page not found | $($me.name)" $me.description ((Format-Head 'Page not found' 'This address does not match any page here. [Go to the home page](index.html).' @()))
 foreach ($f in $html.Keys) { [IO.File]::WriteAllText((Join-Path $out $f), $html[$f], $utf8) }
 if ($SiteUrl) {
   $locs = "<url><loc>$SiteUrl/</loc></url>"; foreach ($p in $pages) { $locs += "<url><loc>$SiteUrl/$($p.File)</loc></url>" }

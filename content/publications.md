@@ -1,6 +1,7 @@
 ---
 title: Publications
 order: 1
+intro: {journal} journal articles, {conference} conference papers and {chapter} book chapters, plus edited books.
 description: Journal articles, conference papers, book chapters and edited books by Dr. Manoj Kumar M. V.
 ---
 {{publications}}

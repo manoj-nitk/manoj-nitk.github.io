@@ -1,6 +1,7 @@
 ---
 title: Experience
 order: 3
+intro: Teaching and research posts in India, the UAE and Mauritius, with education, awards and memberships.
 description: Academic posts, education, awards, memberships and teaching of Dr. Manoj Kumar M. V.
 ---
 ## Academic posts

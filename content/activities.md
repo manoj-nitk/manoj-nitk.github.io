@@ -1,6 +1,7 @@
 ---
 title: Activities
 order: 4
+intro: Editorial work, reviewing, invited talks, faculty programmes and research visits.
 description: Editorial roles, reviewing, invited talks, faculty development programmes and research visits of Dr. Manoj Kumar M. V.
 ---
 ## Editorial roles

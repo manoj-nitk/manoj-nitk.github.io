@@ -1,6 +1,7 @@
 ---
 title: Research
 order: 2
+intro: Funded projects, Ph.D. guidance, registered inventions and consultancy, centred on data that changes over time.
 description: Funded projects, Ph.D. guidance, German utility models, copyrights and consultancy of Dr. Manoj Kumar M. V.
 ---
 ## Focus

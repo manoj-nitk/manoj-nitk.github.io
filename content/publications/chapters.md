@@ -10,7 +10,7 @@
 
 ## 2023
 
-- M. V. Manoj Kumar, A. Rao, U. C. Braendle, and N. Almuraqab, "Digital risk in international business management and allied areas in India, the UAE, and Austria," in Technological Sustainability and Business Competitive Advantage, Internet of Things. Cham: Springer, 2023. https://doi.org/10.1007/978-3-031-35525-7_17
+- M. V. Manoj Kumar, A. Rao, U. C. Braendle, and N. Almuraqab, "Digital risk in international business management and allied areas in India, the UAE, and Austria," in Technological Sustainability and Business Competitive Advantage, Internet of Things. Cham: Springer, 2023. https://doi.org/10.1007/978-3-031-35525-7_17 [Best paper award]
 - M. V. Manoj Kumar, S. L. Shiva Darshan, B. S. Prashanth, and V. Yarlagadda, "Introduction to the cyber-security landscape," in Malware Analysis and Intrusion Detection in Cyber-Physical Systems. Hershey, PA: IGI Global, 2023, ch. 1. https://doi.org/10.4018/978-1-6684-8666-5.ch001
 - M. V. Manoj Kumar, S. L. Shiva Darshan, B. S. Prashanth, and V. Yarlagadda, "Foundation of malware analysis and detection," in Malware Analysis and Intrusion Detection in Cyber-Physical Systems. Hershey, PA: IGI Global, 2023, ch. 2. https://doi.org/10.4018/978-1-6684-8666-5.ch002
 

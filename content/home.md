@@ -1,10 +1,14 @@
+## What happens when the data changes {demo}
+
+A model is trained on yesterday's data and used on today's. When the two stop matching, its answers quietly go wrong. This is called concept drift.
+
+Press the button to change where the data comes from. The model keeps its old belief until the detector has seen enough evidence. My research is about noticing sooner, finding where the change happened, and helping the model adapt.
+
 ## Research
 
-{{drift-figure}}
-
-A model is trained on yesterday's data and used on today's. When the two stop matching, its answers quietly go wrong. My work finds when and where that change happens, and helps the model adapt.
-
 Recent work covers incremental learning with adaptive buffering, uncertainty-aware drift detection using Bayesian neural networks and Monte Carlo dropout, model growth and pruning under drift, and drift-resilient predictive maintenance.
+
+I apply the same thinking to healthcare, finance and cyber security: disease prediction, health financial management, financial inclusion, fraud detection, and malware and ransomware analysis.
 
 [Projects, utility models and Ph.D. guidance](research.html)
 
