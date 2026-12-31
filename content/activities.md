@@ -42,6 +42,9 @@ Department of Computer Applications, SIT, Tumkur
 
 ## Conference roles
 
+### Session Chair | 17 – 19 July 2026
+3rd International Conference on Data Science and Exploration in Artificial Intelligence (CODE AI 2026), Manipal Institute of Technology, Bengaluru, with National Tsing Hua University, Taiwan
+
 ### Session Chair | 18 – 19 December 2025
 IEEE International Conference on Computational Innovations and Sustainable Technologies (ICCIST 2025), CHRIST (Deemed to be University), Bengaluru
 
@@ -73,6 +76,9 @@ IEEE World Conference on Applied Intelligence and Computing (AIC 2022), Sonbhadr
 Workshop on Blockchain Technology and its Potential Applications, a satellite event of the IEEE Blockchain 2020 conference, Greece
 
 ## Judging
+
+### Panel judge, research posters, Turinger 2026 | 1 February 2026
+Annual technical festival of the ACM Student Chapter, Manipal Institute of Technology, Bengaluru
 
 ### Judge and mentor, HackTechFusion 2.0 | 5 – 6 June 2024
 24-hour hackathon, Bapuji Institute of Engineering and Technology, Davanagere
@@ -118,6 +124,9 @@ Chief coordinator
 
 ## Invited talks and workshops
 
+### AI tools | 8 – 9 May 2026
+Two-day workshop, Artificial Intelligence and Machine Learning, Guru Nanak Dev Engineering College, Bidar
+
 ### Agentic AI and MCP servers | 5 February 2026
 Six-day faculty development programme, SJB Institute of Technology, Bengaluru
 
@@ -144,6 +153,9 @@ Faculty development programme on Generative AI and Agentic AI, 21 – 25 July 20
 
 ### Mobile application development using Flutter | 11 – 12 April 2025
 Artificial Intelligence and Machine Learning, Bapuji Institute of Engineering and Technology, Davanagere
+
+### Transformer and BERT-based natural language processing using Hugging Face | 8 March 2025
+Online FDP on Foundations and Applications of Machine and Deep Learning, E & ICT Academy, NIT Warangal, with Manipal Institute of Technology, Bengaluru
 
 ### Mobile application development using Flutter | 19 – 20 November 2024
 Computer Science and Design, Bapuji Institute of Engineering and Technology, Davanagere
@@ -239,6 +251,9 @@ NITK Surathkal
 Mangalore Institute of Technology, Moodbidri
 
 ## Research visits
+
+### Université des Mascareignes, Mauritius | 25 May – 7 June 2026
+Foreign lecturer under the Traditional Mobility Scheme of the Higher Education Commission, Mauritius
 
 ### Université des Mascareignes, Mauritius | July 2019
 Two-week workshop on mobile application development using React Native and Android, Department of Software Engineering
