@@ -12,6 +12,7 @@ $utf8    = New-Object Text.UTF8Encoding $false
 $errors  = New-Object Collections.Generic.List[string]
 $SiteUrl = "$SiteUrl".TrimEnd('/')
 $dot     = [string][char]0x00B7
+$updated = [DateTime]::UtcNow.AddMinutes(330).ToString('d MMMM yyyy', [Globalization.CultureInfo]::InvariantCulture)   # India time
 
 function Read-Lines($path) { ,[IO.File]::ReadAllLines($path) }
 function Protect-Html([string]$s) { $s.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;').Replace('"','&quot;') }
@@ -184,7 +185,7 @@ $head
 <main class="wrap" id="main">
 $main
 </main>
-<footer class="wrap"><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p><p>$(Protect-Html $me.address)</p></footer>
+<footer class="wrap"><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p><p>$(Protect-Html $me.address)</p><p>Updated $updated</p></footer>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Personal website of Dr. Manoj Kumar M. V.
 
+Live at <https://manoj-nitk.github.io>
+
 Edit the text files in `content/`, then double-click `publish.cmd`. GitHub builds the site and puts it online in a minute or two.
 
 ## Everyday use
@@ -8,7 +10,7 @@ Edit the text files in `content/`, then double-click `publish.cmd`. GitHub build
 2. Double-click `preview.cmd` to see the result on your computer.
 3. Double-click `publish.cmd` to put it online.
 
-`git push` does the same as step 3. Progress and errors show under the **Actions** tab on GitHub. If the build finds a mistake, it names the file and line, and the live site stays as it was.
+The date at the bottom of every page shows when the site was last published. `git push` does the same as step 3. Progress and errors show under the **Actions** tab on GitHub. If the build finds a mistake, it names the file and line, and the live site stays as it was.
 
 | To change | Edit |
 | --- | --- |
