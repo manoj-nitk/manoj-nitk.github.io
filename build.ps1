@@ -188,6 +188,12 @@ function Format-Head([string]$title, [string]$intro, $body) {
   $h + '</div></div>'
 }
 
+# Adds a short content hash, so browsers never pair a new page with an old saved style or script.
+function Get-AssetUrl([string]$name) {
+  $hash = (Get-FileHash (Join-Path $root "assets/$name") -Algorithm SHA256).Hash.Substring(0, 8).ToLower()
+  "assets/${name}?v=$hash"
+}
+
 function Format-Page([string]$file, [string]$title, [string]$desc, [string]$main) {
   $nav = ''
   foreach ($p in $pages) {
@@ -219,10 +225,10 @@ function Format-Page([string]$file, [string]$title, [string]$desc, [string]$main
 <meta property="og:type" content="website"><meta property="og:title" content="$(Protect-Html $title)"><meta property="og:description" content="$(Protect-Html $desc)">
 <meta name="color-scheme" content="light dark">
 $head
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="$(Get-AssetUrl 'icon.svg')" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="$(Get-AssetUrl 'style.css')">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -231,7 +237,7 @@ $head
 $main
 </main>
 <footer><div class="wrap"><div><p class="f-name">$(Protect-Html $me.name)</p><p>$(Protect-Html $me.address)</p></div><div><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p></div><p class="updated">Updated $updated</p></div></footer>
-<script src="assets/$js" defer></script>
+<script src="$(Get-AssetUrl $js)" defer></script>
 </body>
 </html>
 "@
@@ -267,7 +273,7 @@ $hero = @"
 <p class="role">$(Protect-Html $me.role)<br>$(Protect-Html $me.institution)</p>
 <div class="intro">$intro</div>
 <p class="actions"><a class="button" href="publications.html">See publications</a><a href="mailto:$($me.email)">$($me.email)</a></p></div>
-<div class="photo"><img src="assets/photo.png" width="275" height="283" alt="Portrait of $(Protect-Html $me.name)"></div></div></section>
+<div class="photo"><img src="$(Get-AssetUrl 'photo.png')" width="275" height="283" alt="Portrait of $(Protect-Html $me.name)"></div></div></section>
 <section class="facts"><dl>$facts</dl><p>Citation figures from $(Protect-Html $me.metric_note)</p><ul class="links">$links</ul></section>
 "@
 $html = [ordered]@{ 'index.html' = Format-Page 'index.html' $me.name $me.description ($hero + (Format-Body (Read-Page (Join-Path $content 'home.md')).body)) }
@@ -281,7 +287,7 @@ if ($SiteUrl) {
 
 # Every link inside the site must lead somewhere, or the build stops.
 foreach ($f in $html.Keys) {
-  foreach ($m in [regex]::Matches($html[$f], '(?:href|src)="(?!https?:|mailto:|/)([^"#]*)(?:#([^"]+))?"')) {
+  foreach ($m in [regex]::Matches($html[$f], '(?:href|src)="(?!https?:|mailto:|/)([^"#?]*)(?:\?[^"#]*)?(?:#([^"]+))?"')) {
     $target = $m.Groups[1].Value; if (-not $target) { $target = $f }
     if (-not (Test-Path (Join-Path $out $target))) { $errors.Add("${f}: link to missing file '$target'") }
     elseif ($m.Groups[2].Success -and $html.Contains($target) -and -not $html[$target].Contains("id=""$($m.Groups[2].Value)""")) { $errors.Add("${f}: link to missing section '$target#$($m.Groups[2].Value)'") }
