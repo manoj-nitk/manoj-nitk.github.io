@@ -14,12 +14,10 @@ The date at the bottom of every page shows when the site was last published. `gi
 
 | To change | Edit |
 | --- | --- |
-| Name, role, email, profile links, opening text | `content/profile.md` |
-| Citation counts | the `metric:` lines and the `metric_note:` date in `content/profile.md` |
+| Name, role, email, office phone and room, profile links, opening text | `content/profile.md` |
 | Home page sections | `content/home.md` |
-| Publications | `content/publications/journals.md`, `conferences.md`, `chapters.md` |
-| Edited books | `content/publications.md` |
-| Projects, Ph.D. guidance, utility models, copyrights, consultancy | `content/research.md` |
+| Publications | `content/publications/journals.md`, `conferences.md`, `chapters.md`, `preprints.md` |
+| Projects, Ph.D. guidance, edited books, utility models, copyrights, consultancy | `content/research.md` |
 | Posts, education, awards, memberships, teaching | `content/experience.md` |
 | Editorial roles, talks, programmes, visits | `content/activities.md` |
 | Photo | replace `assets/photo.png` |
@@ -35,7 +33,7 @@ Add one line under the right `## year` heading, newest first. The title goes in 
 
 To mark an award, put `[Best paper award]` at the end of the line. With an indexing note, write `[Scopus; Best paper award]`.
 
-The home page picks up the newest journal articles, and the counts and the yearly chart on the Publications page update by themselves.
+The home page picks up the newest journal articles, and the counts and the yearly chart on the Research page update by themselves.
 
 ## Writing a page
 
@@ -50,8 +48,9 @@ Details on the next line.
 
 - A blank line ends an entry.
 - `## Heading {closed}` folds a long section until someone clicks it.
-- `## Heading {demo}` shows the live concept drift demo beside the text. It is used once, on the home page.
-- `intro:` in the header between the `---` lines is the sentence under the page title. On the Publications page, `{journal}`, `{conference}` and `{chapter}` become the current counts.
+- `## Heading {publications}` shows every publication with the search and yearly chart. It is used once, on the Research page.
+- `## Heading {demo}` shows the concept drift playground under the text. It is used once, on the home page. Its code and wording are in `assets/drift.js`.
+- `intro:` in the header between the `---` lines is the sentence under the page title.
 - A new file in `content/` becomes a new page and menu item. Copy the header between the `---` lines from an existing page.
 
 ## How it works

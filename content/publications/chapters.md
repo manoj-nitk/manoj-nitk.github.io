@@ -7,6 +7,8 @@
 - A. F. Pathan, C. Prakash, and M. V. Manoj Kumar, "Opinion mining using deep learning for e-commerce industries," in Industry 5.0: A New Revolution Through Human-Centric Solution. Berlin: De Gruyter, 2025, ch. 5. https://doi.org/10.1515/9783110736168-005
 - S. Kamath and M. V. Manoj Kumar, "Intelligent solutions for future smart industries," in Industry 5.0: A New Revolution Through Human-Centric Solution. Berlin: De Gruyter, 2025, ch. 9. https://doi.org/10.1515/9783110736168-009
 - A. K. Hiremath, P. Nijalingappa, and M. V. Manoj Kumar, "Industry 5.0 – The new beginning of interaction of humans and machines," in Industry 5.0: A New Revolution Through Human-Centric Solution. Berlin: De Gruyter, 2025, ch. 3. https://doi.org/10.1515/9783110736168-003
+- B. S. Prashanth, M. V. Manoj Kumar, G. Skhanda Kumar, R. Hegde, S. Harish, and S. Vinod, "Deep learning approaches to heart stroke prediction: Model evaluation and insights," in Machine Learning and Deep Learning Modeling and Algorithms with Applications in Medical and Health Care, Springer Series in Reliability Engineering. Cham: Springer, 2025, pp. 207–233. https://doi.org/10.1007/978-3-031-98728-1_11
+- M. V. Manoj Kumar, H. R. Sneha, B. S. Prashanth, and V. S. Murthy, "Harnessing predictive modeling techniques for early detection and management of diseases: Challenges, innovations, and future directions," in Machine Learning and Deep Learning Modeling and Algorithms with Applications in Medical and Health Care, Springer Series in Reliability Engineering. Cham: Springer, 2025, pp. 235–266. https://doi.org/10.1007/978-3-031-98728-1_12
 
 ## 2023
 
@@ -18,7 +20,7 @@
 
 - A. K. G. Hiremath, B. R. Sreenivasa, K. R. Naveen Kumar, C. R. Nirmala, and M. V. Manoj Kumar, "Blockchain foundations and methods," in Blockchain Technology and Applications, 1st ed. Boca Raton, FL: CRC Press, 2022. https://doi.org/10.1201/9781003355052-1
 - R. Sandesh, M. V. Manoj Kumar, B. S. Prashanth, S. L. Shiva Darshan, M. A. Ajay Kumara, and H. Gohel, "Unraveling the blockchain: A study on blockchain and its potential applications," in Blockchain Technology and Applications, 1st ed. Boca Raton, FL: CRC Press, 2022. https://doi.org/10.1201/9781003355052
-- H. Anirudh, M. V. Manoj Kumar, and A. Mathur, "Theory and concepts of artificial neural network," in Applied Soft Computing: Techniques and Applications, Research Notes on Computing and Communication Sciences. Apple Academic Press, 2022. ISBN 9781774630297.
+- P. A. Hebbar, M. V. Manoj Kumar, and A. Mathur, "Theory, concepts, and applications of artificial neural networks," in Applied Soft Computing: Techniques and Applications, Research Notes on Computing and Communication Sciences. Apple Academic Press, 2022, pp. 153–176. ISBN 9781774630297. https://doi.org/10.1201/9781003186885-10
 
 ## 2021
 

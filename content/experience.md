@@ -64,6 +64,9 @@ Visvesvaraya Technological University (VTU), Belagavi. 70.01%.
 ### [ImmunoYield: A smart greenhouse for disease detection and prevention](https://doi.org/10.1109/ICIICS63763.2024.10859547) | November 2024
 ICIICS 2024, Sharnbasva University, Kalaburagi
 
+### [Wavelet-based hybrid ensemble forecasting for accurate web traffic prediction](https://doi.org/10.1109/ICICEC62498.2024.10808683) | October 2024
+ICICEC 2024, Bapuji Institute of Engineering and Technology, Davanagere
+
 ### [Lip reading with 3D convolutional and bidirectional LSTM networks on the GRID corpus](https://doi.org/10.1109/NMITCON62075.2024.10699241) | August 2024
 NMITCON 2024, Nitte Meenakshi Institute of Technology, Bengaluru
 
@@ -81,6 +84,7 @@ ERCICA 2022, NMIT, Bengaluru
 
 ## Honours
 
+- Best Reviewer Award 2021, Advances in Science, Technology and Engineering Systems Journal (ASTES), presented March 2024
 - Special Gold Medal for Ph.D. thesis, Federation of Karnataka Chambers of Commerce (FKCCI), Bengaluru, 2019
 - Special Gold Medal for Ph.D., Vasavi Union Charitable Trust, 53rd Gold Medal award function
 - Ph.D. research fellowship (JRF and SRF), Ministry of Human Resource Development, five years
@@ -97,6 +101,15 @@ ERCICA 2022, NMIT, Bengaluru
 ## Teaching
 
 Machine Learning, Data Science, Data Mining, Exploratory Data Analysis, Statistics, R Programming, Discrete Mathematics, Graph Theory, C Programming, Java, Android Java, Hybrid Application Development, Computer Organisation, Operating Systems, Digital Systems, Electronic Circuits, Web Technology, Technical Writing using LaTeX
+
+## Courses completed
+
+- Gemini Academy, Google, November 2025
+- Mobile App Development using Flutter, Infosys Springboard, August 2025
+- Generative AI by Google Cloud, 45 hours with 24 skill badges, L4G, November 2024
+- Flutter and Dart: The Complete Guide, 30 hours, Udemy, December 2023
+- Google Cloud Platform Fundamentals: Core Infrastructure, Coursera, March 2021
+- Introduction to Flutter Development Using Dart, The App Brewery, May 2020
 
 ## Industry
 

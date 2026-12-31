@@ -6,7 +6,7 @@
   var count = document.getElementById('count');
   var buttons = Array.prototype.slice.call(box.querySelectorAll('button'));
   var years = Array.prototype.map.call(document.querySelectorAll('.year'), function (section) {
-    var year = section.querySelector('h2').firstChild.textContent.trim();
+    var year = section.querySelector('h3').firstChild.textContent.trim();
     return {
       section: section,
       n: section.querySelector('.n'),

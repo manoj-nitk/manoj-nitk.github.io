@@ -34,11 +34,11 @@ function Format-Inline([string]$s) {
 
 # Splits a file into its "key: value" header and the text below it.
 function Read-Page($path) {
-  $lines = Read-Lines $path; $meta = @{ link = @(); metric = @() }; $start = 0
+  $lines = Read-Lines $path; $meta = @{ link = @() }; $start = 0
   if ($lines.Count -and $lines[0].Trim() -eq '---') {
     for ($i = 1; $i -lt $lines.Count -and $lines[$i].Trim() -ne '---'; $i++) {
       if ($lines[$i] -match '^\s*([A-Za-z_]+)\s*:\s*(.+?)\s*$') {
-        if ('link','metric' -contains $Matches[1]) { $meta[$Matches[1]] += $Matches[2] } else { $meta[$Matches[1]] = $Matches[2] }
+        if ($Matches[1] -eq 'link') { $meta.link += $Matches[2] } else { $meta[$Matches[1]] = $Matches[2] }
       } elseif ($lines[$i].Trim()) { $errors.Add("$(Split-Path $path -Leaf) line $($i+1): expected 'name: value'") }
     }
     if ($i -ge $lines.Count) { $errors.Add("$(Split-Path $path -Leaf): the header has no closing ---") }
@@ -85,7 +85,7 @@ function Format-AllPublications {
   $h = New-Object Text.StringBuilder
   [void]$h.Append('<div class="filter" id="filter" hidden><label for="q">Search title, author, venue or year</label><input id="q" type="search" autocomplete="off"><div class="types" role="group" aria-label="Publication type">')
   [void]$h.Append("<button type=""button"" data-type="""" aria-pressed=""true"">All $($pubs.Count)</button>")
-  foreach ($g in @(@('journal','Journal articles'), @('conference','Conference papers'), @('chapter','Book chapters'))) {
+  foreach ($g in @(@('journal','Journal articles'), @('conference','Conference papers'), @('chapter','Book chapters'), @('preprint','Preprints'))) {
     $c = @($pubs | Where-Object { $_.Type -eq $g[0] }).Count
     [void]$h.Append("<button type=""button"" data-type=""$($g[0])"" aria-pressed=""false"">$($g[1]) $c</button>")
   }
@@ -105,7 +105,7 @@ function Format-AllPublications {
   $years = @($dated | ForEach-Object { $_.Name }); [array]::Reverse($years)
   $years += @($groups | Where-Object { $_.Name -notmatch '^\d{4}$' } | ForEach-Object { $_.Name })
   foreach ($y in $years) {
-    [void]$h.Append("`n<section class=""row year"" id=""y-$(Get-Slug $y)""><h2>$(Protect-Html $y) <span class=""n"">$($counts[$y])</span></h2><ul class=""pubs"">")
+    [void]$h.Append("`n<section class=""row year"" id=""y-$(Get-Slug $y)""><h3>$(Protect-Html $y) <span class=""n"">$($counts[$y])</span></h3><ul class=""pubs"">")
     foreach ($p in $pubs) { if ($p.Year -eq $y) { [void]$h.Append("`n" + (Format-Publication $p)) } }
     [void]$h.Append('</ul></section>')
   }
@@ -114,6 +114,7 @@ function Format-AllPublications {
 # --- Page text --------------------------------------------------------------
 #   ## Section        ## Section {closed}  (folded until clicked)
 #   ## Section {demo}  (dark band with the live concept drift figure)
+#   ## Section {publications}  (every publication, with search and yearly chart)
 #   ### Entry title | date or note
 #   - bullet          every other line is its own paragraph
 function Format-Body($lines) {
@@ -131,6 +132,9 @@ function Format-Body($lines) {
       $t = $Matches[1]; . $closeSection
       if ($t -match '^(.+?)\s*\{demo\}$') {
         [void]$h.Append("`n<section class=""band demo"" id=""$(Get-Slug $Matches[1])""><div class=""demo-grid""><div><h2>$(Format-Inline $Matches[1])</h2>"); $st.section = $true; $st.demo = $true; continue
+      }
+      if ($t -match '^(.+?)\s*\{publications\}$') {
+        [void]$h.Append("`n<section id=""$(Get-Slug $Matches[1])""><h2 class=""part"">$(Format-Inline $Matches[1])</h2>$(Format-AllPublications)</section>"); continue
       }
       $fold = $t -match '\s*\{closed\}$'; $t = $t -replace '\s*\{closed\}$', ''
       [void]$h.Append("`n<section class=""row"" id=""$(Get-Slug $t)""><h2>$(Format-Inline $t)</h2><div>"); $st.section = $true
@@ -150,7 +154,6 @@ function Format-Body($lines) {
       $st.filled = $st.entry; if (-not $st.list) { [void]$h.Append('<ul>'); $st.list = $true }
       [void]$h.Append("<li>$(Format-Inline $t)</li>")
     }
-    elseif ($line -eq '{{publications}}')  { . $closeSection; [void]$h.Append((Format-AllPublications)) }
     elseif ($line -match '^\{\{recent-journals\s+(\d+)\}\}$') {
       $k = [int]$Matches[1]; . $closeList; [void]$h.Append('<ul class="pubs">')
       foreach ($p in @($pubs | Where-Object { $_.Type -eq 'journal' } | Select-Object -First $k)) { [void]$h.Append((Format-Publication $p)) }
@@ -167,12 +170,15 @@ function Format-Body($lines) {
   $h.ToString()
 }
 
-# Shown as a still picture without JavaScript; assets/drift.js turns it into the live demo.
+# Shown as a still picture without JavaScript; assets/drift.js replaces it with the playground.
 function Get-DriftFigure {
   '<figure class="drift" id="drift"><div class="plot">' + [IO.File]::ReadAllText((Join-Path $root 'assets/drift.svg')) + '</div>' +
-  '<div class="controls" hidden><button type="button" id="drift-change">Change the data</button><button type="button" id="drift-pause">Pause</button><p id="drift-status" role="status"></p></div>' +
-  '<ul class="key"><li class="k-fit">Data that fits the model</li><li class="k-off">Data that has drifted</li><li class="k-model">What the model has learned</li></ul>' +
-  '<figcaption>Simulated data. Changes are caught with a Page-Hinkley test.</figcaption></figure>'
+  '<figcaption>Simulated payments, generated in your browser.</figcaption></figure>'
+}
+
+# An Indian landline as a link that dials from a phone: 0824 2473424 -> tel:+918242473424
+function Format-Phone([string]$number) {
+  '<a href="tel:+91' + (($number -replace '\D', '') -replace '^0', '') + '">' + (Protect-Html $number) + '</a>'
 }
 
 # Tinted header of an inner page: title, one line of introduction, links to its sections.
@@ -236,7 +242,7 @@ $head
 <main id="main">
 $main
 </main>
-<footer><div class="wrap"><div><p class="f-name">$(Protect-Html $me.name)</p><p>$(Protect-Html $me.address)</p></div><div><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office $(Protect-Html $me.phone)</p></div><p class="updated">Updated $updated</p></div></footer>
+<footer><div class="wrap"><div><p class="f-name">$(Protect-Html $me.name)</p><p>$(Protect-Html $me.address)</p></div><div><p><a href="mailto:$($me.email)">$($me.email)</a></p><p>Office phone $(Format-Phone $me.phone)</p><p>$(Protect-Html $me.office)</p></div><p class="updated">Updated $updated</p></div></footer>
 <script src="$(Get-AssetUrl $js)" defer></script>
 </body>
 </html>
@@ -246,16 +252,15 @@ $main
 # --- Build ------------------------------------------------------------------
 $profileFile = Read-Page (Join-Path $content 'profile.md')
 $me = $profileFile.meta
-foreach ($k in 'name','short_name','role','institution','email','phone','address','description','metric_note') {
+foreach ($k in 'name','short_name','role','institution','email','phone','office','address','description') {
   if (-not $me.ContainsKey($k)) { throw "content/profile.md is missing '${k}:'" }
 }
-$pubs  = @(Read-Publications 'journals.md' 'journal' 'Journal') + @(Read-Publications 'conferences.md' 'conference' 'Conference') + @(Read-Publications 'chapters.md' 'chapter' 'Chapter')
+$pubs  = @(Read-Publications 'journals.md' 'journal' 'Journal') + @(Read-Publications 'conferences.md' 'conference' 'Conference') + @(Read-Publications 'chapters.md' 'chapter' 'Chapter') + @(Read-Publications 'preprints.md' 'preprint' 'Preprint')
 $pages = @(Get-ChildItem $content -Filter *.md | Where-Object { 'profile.md','home.md' -notcontains $_.Name } | ForEach-Object {
   $p = Read-Page $_.FullName; $o = 99; if ($p.meta.ContainsKey('order')) { $o = [int]$p.meta.order }
   $t = $_.BaseName; if ($p.meta.ContainsKey('title')) { $t = $p.meta.title } else { $errors.Add("$($_.Name) needs a 'title:' in its header") }
   $d = $me.description; if ($p.meta.ContainsKey('description')) { $d = $p.meta.description }
   $i = ''; if ($p.meta.ContainsKey('intro')) { $i = $p.meta.intro }
-  foreach ($k in 'journal','conference','chapter') { $i = $i.Replace("{$k}", "$(@($pubs | Where-Object { $_.Type -eq $k }).Count)") }
   [pscustomobject]@{ File = "$($_.BaseName).html"; Title = $t; Order = $o; Description = $d; Intro = $i; Body = $p.body }
 } | Sort-Object Order, Title)
 
@@ -266,20 +271,24 @@ Copy-Item (Join-Path $root 'assets') $out -Recurse
 $links = ''
 foreach ($l in $me.link) { $a = $l -split '\s+\|\s+', 2; $links += "<li><a href=""$(Protect-Html $a[1])"">$(Protect-Html $a[0])</a></li>" }
 $intro = ''; foreach ($l in $profileFile.body) { if ($l.Trim()) { $intro += "<p>$(Format-Inline $l.Trim())</p>" } }
-$facts = ''; foreach ($l in $me.metric) { $a = $l -split '\s+\|\s+', 2; $facts += "<div><dt>$(Protect-Html $a[1])</dt><dd>$(Protect-Html $a[0])</dd></div>" }
-$facts += "<div><dt>publications</dt><dd>$($pubs.Count)</dd></div>"
 $hero = @"
 <section class="band hero"><div class="hero-grid"><div class="hero-text"><h1>$((Protect-Html $me.name) -replace ' (?=Kumar|M\.|V\.)', '&nbsp;' -replace 'Manoj&nbsp;', 'Manoj ')</h1>
 <p class="role">$(Protect-Html $me.role)<br>$(Protect-Html $me.institution)</p>
 <div class="intro">$intro</div>
-<p class="actions"><a class="button" href="publications.html">See publications</a><a href="mailto:$($me.email)">$($me.email)</a></p></div>
+<dl class="contact"><div><dt>Email</dt><dd><a href="mailto:$($me.email)">$($me.email)</a></dd></div><div><dt>Office phone</dt><dd>$(Format-Phone $me.phone)</dd></div><div><dt>Office</dt><dd>$(Protect-Html $me.office)</dd></div></dl></div>
 <div class="photo"><img src="$(Get-AssetUrl 'photo.png')" width="275" height="283" alt="Portrait of $(Protect-Html $me.name)"></div></div></section>
-<section class="facts"><dl>$facts</dl><p>Citation figures from $(Protect-Html $me.metric_note)</p><ul class="links">$links</ul></section>
+<section class="profiles" aria-label="Profiles"><ul class="links">$links</ul></section>
 "@
 $html = [ordered]@{ 'index.html' = Format-Page 'index.html' $me.name $me.description ($hero + (Format-Body (Read-Page (Join-Path $content 'home.md')).body)) }
 foreach ($p in $pages) { $html[$p.File] = Format-Page $p.File "$($p.Title) | $($me.name)" $p.Description ((Format-Head $p.Title $p.Intro $p.Body) + (Format-Body $p.Body)) }
 $html['404.html'] = Format-Page '404.html' "Page not found | $($me.name)" $me.description ((Format-Head 'Page not found' 'This address does not match any page here. [Go to the home page](index.html).' @()))
 foreach ($f in $html.Keys) { [IO.File]::WriteAllText((Join-Path $out $f), $html[$f], $utf8) }
+# Old addresses keep working, including links to one year or section.
+$moved = @{ 'publications.html' = 'research.html#publications' }
+foreach ($f in $moved.Keys) {
+  $page = ($moved[$f] -split '#')[0]
+  [IO.File]::WriteAllText((Join-Path $out $f), "<!DOCTYPE html><html lang=""en""><head><meta charset=""utf-8""><title>$(Protect-Html $me.name)</title><meta name=""robots"" content=""noindex""><script>location.replace(location.hash ? '$page' + location.hash : '$($moved[$f])')</script><meta http-equiv=""refresh"" content=""0; url=$($moved[$f])""></head><body><p>This page has moved to <a href=""$($moved[$f])"">Research and Publications</a>.</p></body></html>", $utf8)
+}
 if ($SiteUrl) {
   $locs = "<url><loc>$SiteUrl/</loc></url>"; foreach ($p in $pages) { $locs += "<url><loc>$SiteUrl/$($p.File)</loc></url>" }
   [IO.File]::WriteAllText((Join-Path $out 'sitemap.xml'), "<?xml version=""1.0"" encoding=""UTF-8""?><urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">$locs</urlset>", $utf8)
@@ -287,7 +296,7 @@ if ($SiteUrl) {
 
 # Every link inside the site must lead somewhere, or the build stops.
 foreach ($f in $html.Keys) {
-  foreach ($m in [regex]::Matches($html[$f], '(?:href|src)="(?!https?:|mailto:|/)([^"#?]*)(?:\?[^"#]*)?(?:#([^"]+))?"')) {
+  foreach ($m in [regex]::Matches($html[$f], '(?:href|src)="(?!https?:|mailto:|tel:|/)([^"#?]*)(?:\?[^"#]*)?(?:#([^"]+))?"')) {
     $target = $m.Groups[1].Value; if (-not $target) { $target = $f }
     if (-not (Test-Path (Join-Path $out $target))) { $errors.Add("${f}: link to missing file '$target'") }
     elseif ($m.Groups[2].Success -and $html.Contains($target) -and -not $html[$target].Contains("id=""$($m.Groups[2].Value)""")) { $errors.Add("${f}: link to missing section '$target#$($m.Groups[2].Value)'") }

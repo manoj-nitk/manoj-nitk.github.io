@@ -1,8 +1,8 @@
 ## What happens when the data changes {demo}
 
-A model is trained on yesterday's data and used on today's. When the two stop matching, its answers quietly go wrong. This is called concept drift.
+Picture each dot as a card payment. The model has learned a line that separates genuine payments from fraud. Then the fraud changes, the line stops working, and the answers quietly go wrong. This is called concept drift.
 
-Press the button to change where the data comes from. The model keeps its old belief until the detector has seen enough evidence. My research is about noticing sooner, finding where the change happened, and helping the model adapt.
+Change the data and watch how long it takes to notice, and how well the model recovers. My research is about noticing sooner, finding where the change happened, and helping the model adapt.
 
 ## Research
 
@@ -27,7 +27,7 @@ Mohammed Bin Rashid School of Government (MBRSG), Dubai, UAE
 
 {{recent-journals 4}}
 
-[All publications](publications.html)
+[All publications](research.html#publications)
 
 ## About
 

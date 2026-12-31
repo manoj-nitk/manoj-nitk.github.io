@@ -6,6 +6,9 @@
 - B. S. Prashanth, M. V. Manoj Kumar, A. Hoque, N. Al Muraqab, I. A. Moonesar, U. C. Braendle, and A. Rao, "Prediction of bank transaction fraud using TabNet—an adaptive deep learning architecture," International Review of Economics & Finance, vol. 106, Art. no. 104916, 2026. https://doi.org/10.1016/j.iref.2026.104916 [SSCI; Scopus Q1]
 - S. Miniaoui, N. A. S. Almuraqab, R. Al Raees, B. S. Prashanth, and M. V. Manoj Kumar, "Modeling service experience and sustainable adoption of drone taxi services in the UAE: A behavioral framework informed by TAM and UTAUT," Sustainability, vol. 18, no. 2, Art. no. 922, 2026. https://doi.org/10.3390/su18020922 [SCIE, SSCI; Scopus Q1]
 - B. H. Puneetha, M. V. Manoj Kumar, B. S. Prashanth, and P. K. Pareek, "DriftXMiner: A resilient process intelligence approach for safe and transparent detection of incremental concept drift in process mining," Computers, Materials & Continua, vol. 86, no. 1, pp. 1–33, 2026. https://doi.org/10.32604/cmc.2025.067706 [SCIE; Scopus Q2]
+- B. S. Prashanth, M. V. Manoj Kumar, A. Hoque, N. Al Muraqab, I. A. Moonesar, U. C. Braendle, and A. Rao, "Emerging capacities for knowledge economy in BRICS countries," Foresight and STI Governance, vol. 20, no. 1, pp. 6–21, 2026. https://doi.org/10.17323/fstig.2026.29764
+- B. H. Puneetha, M. V. Manoj Kumar, A. K. J. Al-Nussairi, A. A. Hadi, A. Smerat, and B. S. Prashanth, "Process-aware temporal graph embedding for detecting and localizing recurring concept drift," International Journal of Intelligent Engineering and Systems, vol. 19, no. 1, pp. 402–422, 2026. https://doi.org/10.22266/ijies2026.0131.25
+- L. A. Lalitha, S. Ankalaki, G. S. Hukkeri, and M. V. Manoj Kumar, "A systematic survey of digital twins for endometriosis prediction," Discover Applied Sciences, vol. 8, no. 12, Art. no. 1442, 2026. https://doi.org/10.1007/s42452-026-09413-3
 
 ## 2025
 
@@ -16,6 +19,7 @@
 - M. V. Manoj Kumar, N. Al Muraqab, B. S. Prashanth, I. A. Moonesar, U. C. Braendle, and A. Rao, "Evaluation of financial inclusion and financial well-being in expanded BRICS economies," Foresight and STI Governance, vol. 19, no. 1, pp. 50–63, 2025. https://doi.org/10.17323/fstig.2025.22273 [ESCI; Scopus Q1]
 - B. S. Prashanth, M. V. Manoj Kumar, N. Almuraqab, and B. H. Puneetha, "Leveraging safe and secure AI for predictive maintenance of mechanical devices using incremental learning and drift detection," Computers, Materials & Continua, vol. 83, no. 3, pp. 4979–4998, 2025. https://doi.org/10.32604/cmc.2025.060881 [SCIE; Scopus Q2]
 - P. K. Gurumallu, R. Dembala, D. Y. Gowda, A. K. M. Annaiah, M. V. Manoj Kumar, and H. Gohel, "Exploring deep learning approaches for ransomware detection: A comprehensive survey," Recent Advances in Computer Science and Communications, vol. 18, no. 2, 2025. https://doi.org/10.2174/0126662558279673240515054741 [Scopus Q3]
+- I. A. Moonesar, M. V. Manoj Kumar, K. Alsayegh, A. Abu-Agla, and L. Thomas, "Editorial: Navigating the nexus of big data, AI, and public health: transformations, triumphs, and trials in multiple sclerosis care access," Frontiers in Big Data, vol. 8, Art. no. 1682151, 2025. https://doi.org/10.3389/fdata.2025.1682151
 
 ## 2024
 

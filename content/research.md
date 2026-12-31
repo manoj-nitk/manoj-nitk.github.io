@@ -1,8 +1,8 @@
 ---
-title: Research
-order: 2
-intro: Funded projects, Ph.D. guidance, registered inventions and consultancy, centred on data that changes over time.
-description: Funded projects, Ph.D. guidance, German utility models, copyrights and consultancy of Dr. Manoj Kumar M. V.
+title: Research & Publications
+order: 1
+intro: Funded projects, Ph.D. guidance, inventions and publications, centred on data that changes over time.
+description: Research projects, Ph.D. guidance, German utility models, copyrights, edited books and publications of Dr. Manoj Kumar M. V.
 ---
 ## Focus
 
@@ -25,7 +25,7 @@ Going forward, I plan to extend drift handling to generative and temporal models
 ## Funded research projects
 
 ### AI-driven solution for coral reef degradation monitoring and conservation in Mauritius | July 2025 – July 2027
-Higher Education Commission (HEC), Mauritius. Research Scheme in Artificial Intelligence.
+Co-principal investigator. Higher Education Commission (HEC), Mauritius. Research Scheme in Artificial Intelligence.
 MUR 425,000 (₹8.5 lakh). Grant reference HCE/11/4/35/4.
 
 ### Algorithms for feature extraction from clinical reports and pattern recognition to predict treatment outcomes in infectious diseases | 2021 – 2023
@@ -35,6 +35,14 @@ Vision Group of Science and Technology (VGST), Government of Karnataka. Research
 ### End-to-end verifiable and preferential strategy based electronic voting system using delegated proof of stake on blockchain | 2020 – 2021
 Technical Education Quality Improvement Program (TEQIP-III). Competitive research funding.
 ₹2 lakh. Grant reference VTU/TEQIP 3/2019/321.
+
+## Industry research
+
+### Open-source large language model evaluation | October 2023 – April 2024
+Unisys campus research, Unisys India
+
+### Network protection using machine learning | October 2019 – July 2020
+Unisys campus research, Unisys India
 
 ## Ph.D. guidance
 
@@ -49,6 +57,26 @@ Puneetha B. H., Visvesvaraya Technological University (VTU)
 - Visvesvaraya Technological University (VTU), main guide
 - Manipal (Deemed to be University), co-guide
 - Université des Mascareignes, Mauritius, co-guide
+
+## Edited books
+
+### Blockchain Technology and Applications | CRC Press
+Taylor & Francis. Scopus indexed. [Publisher page](https://doi.org/10.1201/9781003355052)
+
+### Industry 5.0: A New Revolution Through Human-Centric Solution | De Gruyter, 2025
+ISBN 9783110736168 (eBook), 9783110739558 (hardcover). [Publisher page](https://doi.org/10.1515/9783110736168)
+
+### Malware Analysis and Intrusion Detection in Cyber-Physical Systems | IGI Global
+[Publisher page](https://doi.org/10.4018/978-1-6684-8666-5)
+
+### Computer Assistive Technologies for Physically Challenged and Elderly People | Bentham Science
+Scopus indexed. ISSN 2972-3450 (online). [Publisher page](https://benthamscience.com/ebook_volume/3477)
+
+### AI and Healthcare Financial Management (HFM) Towards Sustainable Development | Frontiers
+ISBN 978-2-8325-1075-9. [Publisher page](https://doi.org/10.3389/978-2-8325-1075-9)
+
+### AI and Data Engineering for Smart Cities | CRC Press, ongoing
+Taylor & Francis.
 
 ## German utility models
 
@@ -100,3 +128,5 @@ Cybernet Infocom, New Jersey, USA. ₹4 lakh.
 
 ### iCart: easy checkout solution for medical equipment | 2019
 Cybernet Infocom, New Jersey, USA. ₹5 lakh.
+
+## Publications {publications}
